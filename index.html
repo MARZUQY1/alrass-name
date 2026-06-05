@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة تغيير المسمى الميداني | محافظة الرس</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at center, #2d0a0a 0%, #090505 100%);
+        }
+        .glass-card {
+            background: rgba(23, 15, 15, 0.75);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(220, 38, 38, 0.15);
+        }
+        #directivesContainer::-webkit-scrollbar {
+            width: 6px;
+        }
+        #directivesContainer::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        #directivesContainer::-webkit-scrollbar-thumb {
+            background: #dc2626;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-200 min-h-screen flex items-center justify-center p-4 antialiased">
+
+    <div class="w-full max-w-2xl glass-card rounded-2xl shadow-2xl p-6 md:p-8 space-y-8 transform transition-all duration-300">
+        
+        <div class="text-center space-y-4">
+            <div class="inline-flex items-center justify-center w-28 h-28 rounded-full bg-red-950/40 border border-red-600/30 p-1 shadow-2xl shadow-red-600/10">
+                <img src="https://media.discordapp.net/attachments/1461006000361308292/1474570039586721852/image.png?ex=6a236fdd&is=6a221e5d&hm=1780fe05aed2487076a9ccec5af95faf710fc095030db6f7d672ac941c05c15a&=&format=webp&quality=lossless&width=855&height=856" 
+                     alt="شعار محافظة الرس" 
+                     class="w-full h-full object-contain rounded-full drop-shadow-[0_0_10px_rgba(220,38,38,0.5)]">
+            </div>
+            <h1 class="text-2xl md:text-3xl font-black tracking-wide bg-gradient-to-r from-red-400 via-slate-100 to-red-400 bg-clip-text text-transparent">
+                المسمى الميداني لإدارة محافظة الرس
+            </h1>
+            <p class="text-sm text-slate-400 font-medium">قم بتعبئة البيانات لتجهيز مسمّاك الميداني ونسخه فوراً</p>
+        </div>
+
+        <hr class="border-red-900/30">
+
+        <div class="space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-slate-300 mr-1">
+                        <i class="fa-regular fa-user ml-1 text-red-500"></i> الإسم الثلاثي أو المستعار
+                    </label>
+                    <input type="text" id="adminName" placeholder="مثال: سعود الغامدي" 
+                        class="w-full bg-zinc-950/60 border border-zinc-800 rounded-xl px-4 py-3 text-slate-200 placeholder-zinc-600 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all duration-200">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-slate-300 mr-1">
+                        <i class="fa-solid fa-hashtag ml-1 text-red-500"></i> الكود الإداري
+                    </label>
+                    <input type="text" id="adminCode" placeholder="مثال: A-08" 
+                        class="w-full bg-zinc-950/60 border border-zinc-800 rounded-xl px-4 py-3 text-slate-200 placeholder-zinc-600 text-left dir-ltr focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all duration-200">
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <label class="block text-sm font-bold text-slate-300 mr-1">
+                    <i class="fa-solid fa-building-shield ml-1 text-red-500"></i> اختر التوجيه الميداني
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-60 overflow-y-auto p-2 bg-zinc-950/40 border border-zinc-900 rounded-xl" id="directivesContainer">
+                </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-zinc-900 space-y-3">
+                <label class="block text-sm font-bold text-slate-400 mr-1">المسمى الميداني الجاهز للنسخ:</label>
+                
+                <div class="relative flex items-center bg-black/40 border-2 border-dashed border-zinc-800 rounded-xl p-4 min-h-[64px] transition-all duration-300" id="resultBox">
+                    <div id="finalOutput" class="text-lg md:text-xl font-bold text-zinc-500 tracking-wide select-all w-full text-center">
+                        يرجى إدخال البيانات واختيار التوجيه...
+                    </div>
+                    
+                    <button id="copyBtn" disabled class="absolute left-3 top-1/2 -translate-y-1/2 bg-zinc-900 hover:bg-red-700 disabled:opacity-40 disabled:hover:bg-zinc-900 text-white font-bold py-2 px-4 rounded-lg opacity-0 transition-all duration-300 cursor-pointer flex items-center gap-2 text-sm border border-zinc-800 focus:outline-none">
+                        <i class="fa-regular fa-copy"></i> نسخ
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center text-xs text-zinc-600 font-medium pt-2">
+            صنع بحب عن طريق سعود الغامدي &copy; 2026
+        </div>
+
+    </div>
+
+    <script>
+        const directives = [
+            "مسؤول.لوس 1", "مسؤول.لوس 2", "مسؤول.لوس 3", "مسؤول.لوس 4",
+            "مسؤول.ساندي 1", "مسؤول.ساندي 2", "مسؤول.ساندي 3", "مسؤول.ساندي 4",
+            "مسؤول.بوليتو 1", "مسؤول.بوليتو 2", "مسؤول.بوليتو 3", "مسؤول.بوليتو 4",
+            "مراقب ستريمر 1", "مراقب ستريمر2", "مراقب ستريمر3",
+            "م.الموجة", "ن.م.الموجة" , "م.الفعاليات" , "ن.م.الفعاليات" ,
+            "رئاسة الأدارة العليا"
+        ];
+
+        const container = document.getElementById('directivesContainer');
+        const adminNameInput = document.getElementById('adminName');
+        const adminCodeInput = document.getElementById('adminCode');
+        const finalOutput = document.getElementById('finalOutput');
+        const copyBtn = document.getElementById('copyBtn');
+        const resultBox = document.getElementById('resultBox');
+
+        let selectedDirective = "";
+
+        directives.forEach(dir => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'directive-btn p-2.5 text-sm font-bold bg-zinc-900/60 hover:bg-zinc-800 border border-zinc-800/80 rounded-lg text-center text-slate-400 transition-all duration-150 cursor-pointer focus:outline-none';
+            btn.innerText = dir;
+            
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.directive-btn').forEach(b => {
+                    b.classList.remove('bg-red-700', 'text-white', 'border-red-500', 'shadow-lg', 'shadow-red-700/20');
+                    b.classList.add('bg-zinc-900/60', 'text-slate-400', 'border-zinc-800/80');
+                });
+                
+                btn.classList.remove('bg-zinc-900/60', 'text-slate-400', 'border-zinc-800/80');
+                btn.classList.add('bg-red-700', 'text-white', 'border-red-500', 'shadow-lg', 'shadow-red-700/20');
+                
+                selectedDirective = dir;
+                updateOutput();
+            });
+
+            container.appendChild(btn);
+        });
+
+        adminNameInput.addEventListener('input', updateOutput);
+        adminCodeInput.addEventListener('input', updateOutput);
+
+        function updateOutput() {
+            const name = adminNameInput.value.trim();
+            const code = adminCodeInput.value.trim();
+
+            if (name && code && selectedDirective) {
+                const formattedText = `${selectedDirective} | ${name} | ${code}`;
+                finalOutput.innerText = formattedText;
+                finalOutput.classList.remove('text-zinc-500', 'text-base');
+                finalOutput.classList.add('text-slate-100', 'text-lg', 'md:text-xl');
+                
+                copyBtn.disabled = false;
+                copyBtn.classList.remove('opacity-0', 'pointer-events-none');
+                resultBox.classList.remove('border-zinc-800', 'border-dashed');
+                resultBox.classList.add('border-red-600/50', 'bg-zinc-950/80');
+            } else {
+                finalOutput.innerText = "يرجى إدخال البيانات واختيار التوجيه...";
+                finalOutput.classList.add('text-zinc-500');
+                finalOutput.classList.remove('text-slate-100');
+                
+                copyBtn.disabled = true;
+                copyBtn.classList.add('opacity-0', 'pointer-events-none');
+                resultBox.classList.add('border-zinc-800', 'border-dashed');
+                resultBox.classList.remove('border-red-600/50', 'bg-zinc-950/80');
+            }
+        }
+
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = finalOutput.innerText;
+            if(!textToCopy || textToCopy.includes("يرجى إدخال")) return;
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = `<i class="fa-solid fa-check text-green-400"></i> تم النسخ!`;
+                copyBtn.classList.remove('hover:bg-red-700', 'bg-zinc-900');
+                copyBtn.classList.add('bg-green-700');
+                
+                resultBox.classList.add('ring-2', 'ring-green-500/40');
+
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.classList.remove('bg-green-700');
+                    copyBtn.classList.add('bg-zinc-900');
+                    resultBox.classList.remove('ring-2', 'ring-green-500/40');
+                }, 2000);
+            }).catch(err => {
+                console.error('فشل في نسخ النص: ', err);
+            });
+        });
+    </script>
+</body>
+</html>
